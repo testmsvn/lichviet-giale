@@ -2,3 +2,5 @@
 .app-brand img { flex-shrink:0; object-fit:contain; }
 .app-title { font-size:clamp(13px,3.7vw,19px)!important; line-height:1.25!important; white-space:normal!important; }
 @media(max-width:420px) { .app-brand { gap:7px!important; } .app-brand img { width:30px!important; height:30px!important; } }
+
+.phungtoc-tree-fullscreen .folk-header,.phungtoc-tree-fullscreen .bottom-folk-nav { visibility:hidden; }

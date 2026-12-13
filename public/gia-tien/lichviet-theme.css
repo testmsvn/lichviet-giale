@@ -60,3 +60,28 @@ html,body { overflow-x:clip; }
 .tabs button[aria-selected="true"] { background:#8B1E1E!important; color:#FEF3C7!important; border-color:#8B1E1E!important; }
 .tabs button svg { width:15px!important; height:15px!important; flex-shrink:0; }
 @media(max-width:480px) { .tabs,.tabs.open { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+#itFullscreen { margin-left:auto; }
+#itBox.tree-fullscreen, #itBox:fullscreen {
+  position:fixed!important; inset:0!important; z-index:50;
+  display:flex!important; flex-direction:column; width:100%!important; height:100%!important;
+  margin:0!important; padding:8px; padding-top:max(8px,env(safe-area-inset-top));
+  padding-bottom:max(8px,env(safe-area-inset-bottom)); background:var(--bg); overflow:hidden;
+}
+#itBox.tree-fullscreen .it-bar { flex:none; margin:0 0 6px; gap:5px; }
+#itBox.tree-fullscreen .it-wrap { flex:1; min-height:0; }
+#itBox.tree-fullscreen .it-stage { height:100%!important; min-height:0!important; }
+#itBox.tree-fullscreen .it-legend, #itBox.tree-fullscreen #itNote { display:none!important; }
+#itBox.tree-fullscreen .it-crumb { flex:none; }
+#itBox.tree-fullscreen .it-panel { max-height:100%; }
+@media(max-width:480px) {
+  #itBox.tree-fullscreen .it-bar .inp { min-width:0; flex:1 1 150px; }
+  #itBox.tree-fullscreen #itFullscreen { min-height:36px; }
+}
+
+/* The source uses display:contents for the inline tree toolbar. Restore a real
+   toolbar in fullscreen so input flex-basis cannot consume the screen height. */
+#itBox.tree-fullscreen .it-bar { display:flex!important; flex-direction:row!important; flex-wrap:wrap!important; align-items:center!important; flex:0 0 auto!important; }
+#itBox.tree-fullscreen .it-wrap { flex:1 1 0!important; min-height:0!important; order:0!important; }
+#itBox.tree-fullscreen .it-bar .inp { height:36px!important; min-height:0!important; }
+#itBox.tree-fullscreen .it-bar select.inp { flex:0 1 auto!important; }
+.tree-fullscreen-active #fbBtn { display:none!important; }

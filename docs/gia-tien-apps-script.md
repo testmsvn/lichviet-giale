@@ -34,3 +34,11 @@ Không cần tự sửa tên sheet hoặc sắp xếp lại cột. Dùng Google 
 Theo yêu cầu của chủ ứng dụng, `public/brand-runtime.js` xóa các khóa dữ liệu Sổ Giỗ/Gia Phả cũ cùng metadata và hàng đợi đồng bộ cũ một lần khi mở bản mới. Nút sao lưu dữ liệu cũ đã bỏ. Không thao tác xóa dữ liệu dòng họ trong Google Sheets/Drive.
 
 Nếu không kết nối được Apps Script, giao diện báo lỗi và cho thử lại, không chuyển sang chế độ cục bộ rồi báo nhầm là đã lưu dữ liệu chung. Các thao tác đọc/ghi cần mạng; GitHub Pages không chứa PIN hoặc quyền truy cập Drive của chủ sở hữu.
+
+## Trang chủ, logo và cây toàn màn hình
+
+Trang chủ `/` mở Gia Tiên; lịch vẫn có ở tab Tờ Lịch và đường dẫn `/lich-am-duong/`. Bấm logo trở về Gia Tiên.
+
+Logo là chữ 馮 cách điệu lấy từ SVG con dấu trong giao diện gia phả gốc, lưu tại `public/app-logo.svg`; các ảnh PNG dùng cho header, favicon và PWA được tạo từ SVG này.
+
+Cây tương tác có nút Toàn màn hình, hỗ trợ Fullscreen API và chế độ mở rộng cửa sổ dự phòng trên điện thoại. Bấm Thoát toàn màn hình hoặc Esc để trở về. Tìm kiếm, thu phóng, lọc đời, xem thông tin thành viên vẫn hoạt động. Chế độ mở rộng trong iframe chỉ trao đổi thông điệp với cửa sổ cha cùng origin và đúng iframe. Không cần sửa Apps Script hoặc Google Sheet.
