@@ -2,6 +2,10 @@
 
 Frontend sao chép từ tài nguyên công khai của lichvietvn.com, kèm backend mới cho OAuth Google/Zalo và đồng bộ sổ giỗ, gia phả giữa thiết bị. Đây không phải mã backend gốc của website.
 
+## Gia Tiên mới
+
+Mục Gia Tiên được tích hợp từ [giaphagithubpage](https://github.com/testmsvn/giaphagithubpage), dùng Google Sheets/Drive qua Apps Script và quản trị bằng PIN. Giao diện Google/Zalo và mời cà phê đã được gỡ. Xem [hướng dẫn cập nhật Apps Script](docs/gia-tien-apps-script.md); backend Node bên dưới là phần lưu trữ cũ.
+
 ## GitHub Pages
 
 Đã có bản build tĩnh và workflow tự triển khai. Trong repository GitHub, chọn **Settings → Pages → Source: GitHub Actions**, rồi push lên `main` hoặc `master`.
@@ -11,7 +15,7 @@ npm run build:pages
 npm run test:pages
 ```
 
-Đầu ra `dist-pages/` hỗ trợ đường dẫn repository, tải trực tiếp chuyên mục và offline. Bản Pages lưu dữ liệu trên thiết bị; đăng nhập/đồng bộ cần bản backend riêng. Xem [hướng dẫn GitHub Pages](docs/github-pages.md).
+Đầu ra `dist-pages/` hỗ trợ đường dẫn repository, tải trực tiếp chuyên mục và offline. Mục Gia Tiên mới kết nối dữ liệu dùng chung qua Apps Script; dữ liệu Gia Tiên cũ trên thiết bị vẫn được giữ để sao lưu. Xem [hướng dẫn GitHub Pages](docs/github-pages.md).
 
 ## Chạy local
 

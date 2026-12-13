@@ -84,7 +84,7 @@
         .catch(() => {});
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "Lưu trên thiết bị";
+    button.textContent = "Thông tin lưu dữ liệu";
     button.setAttribute("aria-label", "Thông tin lưu dữ liệu");
     button.style.cssText =
       "position:fixed;right:3px;bottom:3px;z-index:45;border:1px solid #cba66a;border-radius:7px;background:#fff8e8;color:#7f1d1d;font:11px system-ui;padding:5px 8px;cursor:pointer";
