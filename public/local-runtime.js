@@ -312,7 +312,7 @@
         status("Chưa kết nối được máy chủ");
       }
     };
-    document.body.append(statusButton);
+
     setTimeout(retry, 2000);
     setInterval(() => {
       if (document.visibilityState === "visible" && navigator.onLine) {

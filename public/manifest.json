@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Lịch Việt & Gia Lễ - Lịch Âm",
-  "short_name": "Lịch Việt & Gia Lễ",
-  "description": "Lịch Âm Dương Vạn Niên, Xem Ngày Tốt Xấu, Tử Vi Sao Hạn, Thước Lỗ Ban, La Bàn Phong Thủy, 88 Văn Khấn Cổ Truyền & Sổ Giỗ Gia Tộc",
+  "name": "Phùng tộc gia phả",
+  "short_name": "Phùng tộc gia phả",
+  "description": "Gia phả dòng họ Phùng, nguồn cội, thành viên, thắp hương và lịch gia đình.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

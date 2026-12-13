@@ -1,4 +1,4 @@
-# Lịch Việt & Gia Lễ
+# Phùng tộc gia phả
 
 Frontend sao chép từ tài nguyên công khai của lichvietvn.com, kèm backend mới cho OAuth Google/Zalo và đồng bộ sổ giỗ, gia phả giữa thiết bị. Đây không phải mã backend gốc của website.
 
@@ -15,7 +15,7 @@ npm run build:pages
 npm run test:pages
 ```
 
-Đầu ra `dist-pages/` hỗ trợ đường dẫn repository, tải trực tiếp chuyên mục và offline. Mục Gia Tiên mới kết nối dữ liệu dùng chung qua Apps Script; dữ liệu Gia Tiên cũ trên thiết bị vẫn được giữ để sao lưu. Xem [hướng dẫn GitHub Pages](docs/github-pages.md).
+Đầu ra `dist-pages/` hỗ trợ đường dẫn repository, tải trực tiếp chuyên mục và offline. Mục Gia Tiên mới kết nối dữ liệu dùng chung qua Apps Script; dữ liệu Gia Tiên cũ trên thiết bị được dọn khi mở bản mới theo yêu cầu của chủ ứng dụng. Xem [hướng dẫn GitHub Pages](docs/github-pages.md).
 
 ## Chạy local
 

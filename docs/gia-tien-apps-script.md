@@ -2,11 +2,11 @@
 
 Nguồn giao diện: https://github.com/testmsvn/giaphagithubpage, commit `1784ad4a569ea77431df5914c47a9d1b7bdbbc1e`.
 
-Mục Gia Tiên trong Lịch Việt tải bản giao diện ở `public/gia-tien/index.html`, đã đổi màu nền, chữ, nút và bố cục cho phù hợp với Lịch Việt. Có nguồn cội, danh sách thành viên, sơ đồ cây, thư viện ảnh, tra cứu xưng hô, sổ gia phả, thắp hương, yêu cầu chỉnh sửa và quản trị bằng PIN. Giao diện được đóng trong iframe cùng nguồn để CSS và các hộp thoại không ảnh hưởng lịch/văn khấn; nút **Mở rộng** mở riêng toàn trang.
+Mục Gia Tiên trong Lịch Việt tải bản giao diện ở `public/gia-tien/index.html`, đã đổi màu nền, chữ, nút và bố cục cho phù hợp với Lịch Việt. Có nguồn cội, danh sách thành viên, sơ đồ cây, thư viện ảnh, tra cứu xưng hô, sổ gia phả, thắp hương, yêu cầu chỉnh sửa và quản trị bằng PIN. Giao diện được đóng trong iframe cùng nguồn để CSS và các hộp thoại không ảnh hưởng lịch/văn khấn; nút **Mở rộng** mở riêng toàn trang. Gia Tiên dùng chung banner app chính, thanh tab dạng lưới, không tự mở thư dòng họ; nút quản trị được giữ trên thanh chức năng. Nhập ảnh bằng Claude được ẩn vì không được hỗ trợ trong bản Apps Script/GitHub Pages.
 
 ## Việc chủ Google Apps Script cần làm
 
-URL `/exec` lấy từ repo nguồn trả HTTP 404 khi kiểm tra lúc tích hợp. Chưa xác nhận được việc đọc/ghi dữ liệu thật. Cần URL deployment còn hoạt động và backend có API cho giao diện GitHub Pages.
+URL hiện tại được cấu hình trong `public/gia-tien/config.js`. Bản mới dùng deployment `AKfycbx0yzBm56XOr-9XfFDr2i0lsitJ9PrRw9rQxSY0s7qHK4BbWovYhbS5bq-LjyGRimpA`; API thăm dò đã phản hồi thành công. Các bước dưới đây dành cho cài đặt/cập nhật backend. Thay đổi tên, logo, thanh chức năng và bỏ thư chào nằm ở giao diện trên GitHub Pages, không cần cập nhật Code.gs.
 
 1. Mở đúng dự án Apps Script đang gắn với Google Sheet gia phả của bạn.
 2. Sao lưu mã Apps Script hiện tại. Thay nội dung **Code.gs** bằng [bản Code.gs đã chuẩn bị](../backend/apps-script/Code.gs). Giữ tệp **Index.html** đang có trong Apps Script để URL gốc tiếp tục mở được. Giao diện Lịch Việt dùng bản riêng trên GitHub nên không cần chép CSS của Lịch Việt vào Apps Script.
@@ -31,6 +31,6 @@ Không cần tự sửa tên sheet hoặc sắp xếp lại cột. Dùng Google 
 
 ## Dữ liệu cũ trên thiết bị
 
-`lv_family_genealogy_v1` và `lv_anniversary_book_v1` được giữ nguyên. Nút **Sao lưu dữ liệu cũ** xuất JSON khi thiết bị có các khóa này. Tệp này là bản dự phòng định dạng cũ, **không phải** tệp nhập trực tiếp của ứng dụng gia phả mới. Không tự gộp dữ liệu cũ vào Sheet, tránh trùng người và sai quan hệ.
+Theo yêu cầu của chủ ứng dụng, `public/brand-runtime.js` xóa các khóa dữ liệu Sổ Giỗ/Gia Phả cũ cùng metadata và hàng đợi đồng bộ cũ một lần khi mở bản mới. Nút sao lưu dữ liệu cũ đã bỏ. Không thao tác xóa dữ liệu dòng họ trong Google Sheets/Drive.
 
 Nếu không kết nối được Apps Script, giao diện báo lỗi và cho thử lại, không chuyển sang chế độ cục bộ rồi báo nhầm là đã lưu dữ liệu chung. Các thao tác đọc/ghi cần mạng; GitHub Pages không chứa PIN hoặc quyền truy cập Drive của chủ sở hữu.
