@@ -1,6 +1,6 @@
 import { random, hash } from "./auth.mjs";
 import { ApiError, merge } from "./merge.mjs";
-export function genealogy(app, store, auth, config) {
+export function genealogy(app, store, auth, config, google) {
   const get = (code) => {
     const c = store.get("clans", code);
     if (!c) throw new ApiError(404, "Không tìm thấy gia phả.");
@@ -20,6 +20,7 @@ export function genealogy(app, store, auth, config) {
     isOwner,
     ...(isOwner
       ? {
+          googleStorage: google.status("clan", c.id),
           ownerSecret: auth.capability("clan", c.id),
           pendingRequests: c.requests,
         }
@@ -66,6 +67,7 @@ export function genealogy(app, store, auth, config) {
       c.revision++;
       store.put("clans", c.id, c);
       store.saveRevision(c.id, c.revision, c.tree);
+      google.enqueue("clan", c.id, c.revision, c.tree);
       store.audit(user, "clan.publish", c.id);
       return view(c, true);
     });
@@ -129,6 +131,7 @@ export function genealogy(app, store, auth, config) {
         c.tree = merge(base, valid(req.body.updatedTree), c.tree);
         c.revision++;
         store.saveRevision(c.id, c.revision, c.tree);
+        google.enqueue("clan", c.id, c.revision, c.tree);
       }
       c.requests = c.requests.filter((r) => r.id !== req.body.requestId);
       store.put("clans", c.id, c);

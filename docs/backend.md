@@ -43,8 +43,10 @@ sequenceDiagram
 - Danh tính được khóa theo `(provider, subject)`, không tự gộp theo email.
 - `APP_SECRET` sinh HMAC capability cho chủ sổ và link chia sẻ. Cần giữ khóa này ổn định cùng bản sao lưu DB. API ghi sổ thường ngày yêu cầu session của tài khoản sở hữu; capability sổ hiện tại chỉ hỗ trợ xác nhận liên kết khi chuyển nhà cung cấp.
 - Phiên hết hạn sau 30 ngày; OAuth state/proof/poll sau 10 phút. OAuth state dùng một lần và gắn cookie bắt đầu đăng nhập. OAuth poll cũng gắn cookie trình duyệt.
-- Chặn mutation từ origin khác, giới hạn body 2 MB và rate limit. Không bật CORS cho các origin tùy ý. Không ghi URL query chứa capability vào access log; reverse proxy cũng cần cấu hình tương tự.
+- Chặn mutation từ origin khác, giới hạn body 16 MB và rate limit. Không bật CORS cho các origin tùy ý. Không ghi URL query chứa capability vào access log; reverse proxy cũng cần cấu hình tương tự.
 - SQLite WAL và transaction chạy trên một máy chủ với ổ đĩa bền vững. Nhiều điện thoại/máy tính cùng dùng backend này. Không chạy nhiều container với các bản SQLite tách biệt; khi cần nhiều replica, chuyển lớp store sang PostgreSQL.
+
+Google Sheets và Drive cho cây gia phả được cấu hình theo [google-storage.md](google-storage.md).
 
 ## Đồng bộ và xung đột
 
@@ -64,7 +66,7 @@ Google:
 2. Tạo OAuth Client ID loại **Web application**.
 3. Authorized redirect URI local: `http://localhost:5173/api/google-oauth/callback`.
 4. Khi triển khai: `https://TEN-MIEN/api/google-oauth/callback`. URI phải khớp tuyệt đối với `APP_ORIGIN`.
-5. Điền `GOOGLE_CLIENT_ID` và `GOOGLE_CLIENT_SECRET` trong `.env`/secret manager. Backend dùng scope `openid email profile`; không yêu cầu quyền Google Drive.
+5. Điền `GOOGLE_CLIENT_ID` và `GOOGLE_CLIENT_SECRET` trong `.env`/secret manager. Đăng nhập người dùng dùng scope `openid email profile`. Quyền lưu ảnh Drive của tài khoản chung được cấu hình riêng trong [google-storage.md](google-storage.md).
 
 Zalo:
 

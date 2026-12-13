@@ -3,6 +3,7 @@ import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { openStore } from "./store.mjs";
 import { authentication, random, hash } from "./auth.mjs";
+import { googleStorage } from "./google-storage.mjs";
 import { books } from "./books.mjs";
 import { genealogy } from "./genealogy.mjs";
 import { ApiError } from "./merge.mjs";
@@ -57,7 +58,7 @@ export function createApp(config) {
     }
     next();
   });
-  app.use(express.json({ limit: "2mb" }));
+  app.use(express.json({ limit: "16mb" }));
   app.use((req, res, next) => {
     if (
       req.method === "POST" &&
@@ -72,8 +73,9 @@ export function createApp(config) {
     res.json({ ok: true, storage: "sqlite" }),
   );
   const auth = authentication(app, store, config);
-  books(app, store, auth, config);
-  genealogy(app, store, auth, config);
+  const google = googleStorage(store, config.googleStorage);
+  books(app, store, auth, config, google);
+  genealogy(app, store, auth, config, google);
   app.post("/api/stats/heartbeat", (req, res) => res.json({ ok: true }));
   app.post("/api/pwa-handoff/save", (req, res) => {
     const user = auth.requireUser(req);
@@ -122,14 +124,11 @@ export function createApp(config) {
   app.use((error, req, res, next) => {
     const status = error.status || 500;
     if (status >= 500) console.error("Request failed:", req.path, error.name); // Never log credentials, query strings, body, or OAuth tokens.
-    res
-      .status(status)
-      .json({
-        ok: false,
-        error:
-          status === 500 ? "Lỗi máy chủ. Vui lòng thử lại." : error.message,
-        ...error.extra,
-      });
+    res.status(status).json({
+      ok: false,
+      error: status === 500 ? "Lỗi máy chủ. Vui lòng thử lại." : error.message,
+      ...error.extra,
+    });
   });
   const cleanup = setInterval(() => {
     for (const kind of ["sessions", "oauth", "proofs", "polls", "handoff"])
@@ -142,6 +141,7 @@ export function createApp(config) {
     store,
     close() {
       clearInterval(cleanup);
+      google.stop();
       store.close();
     },
   };

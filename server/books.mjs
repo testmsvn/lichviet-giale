@@ -50,7 +50,7 @@ function sanitize(body) {
   }
   return result;
 }
-export function books(app, store, auth, config) {
+export function books(app, store, auth, config, google) {
   const get = (id) => {
     let b = store.get("books", id);
     const visited = new Set();
@@ -111,6 +111,12 @@ export function books(app, store, auth, config) {
     };
     store.put("books", b.id, b);
     store.saveRevision(b.id, b.revision, payload);
+    google.enqueue(
+      "book",
+      b.id,
+      b.revision,
+      payload.userProfile?.lv_family_genealogy_v1,
+    );
     store.audit(actor, "book.save", b.id);
     return b;
   };
@@ -159,6 +165,7 @@ export function books(app, store, auth, config) {
       ...(isOwner ? identity : {}),
       ...(isOwner
         ? {
+            googleStorage: google.status("book", b.id),
             adminSecret: auth.capability("admin", b.id),
             joinKey: shareKey(b),
             bookShortUrl: `${config.origin}/so-gio-gia-tien?family=${b.id}&key=${shareKey(b)}`,
@@ -398,6 +405,7 @@ export function books(app, store, auth, config) {
         }
       });
       for (const row of linked) {
+        google.removeResource("book", row.id);
         store.put("books", row.id, { id: row.id, deleted: true });
         store.db.prepare("DELETE FROM revisions WHERE id=?").run(row.id);
       }

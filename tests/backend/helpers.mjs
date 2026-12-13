@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createApp } from "../../server/app.mjs";
-export async function fixture(port = 0) {
+export async function fixture(port = 0, googleStorage = undefined) {
   const { privateKey, publicKey } = await generateKeyPair("RS256");
   const jwk = {
     ...(await exportJWK(publicKey)),
@@ -112,6 +112,7 @@ export async function fixture(port = 0) {
       },
     },
   };
+  if (googleStorage) config.googleStorage = googleStorage;
   let service = createApp(config),
     server = service.app.listen(port, "127.0.0.1");
   await new Promise((r) => server.once("listening", r));

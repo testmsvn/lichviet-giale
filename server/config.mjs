@@ -16,6 +16,18 @@ export function configuration(env = process.env) {
     database: env.DATABASE_PATH || resolve("var/lichviet.sqlite"),
     staticDir: resolve("dist"),
     production: env.NODE_ENV === "production",
+    googleStorage: {
+      clientId: env.GOOGLE_STORAGE_CLIENT_ID || env.GOOGLE_CLIENT_ID,
+      clientSecret:
+        env.GOOGLE_STORAGE_CLIENT_SECRET || env.GOOGLE_CLIENT_SECRET,
+      spreadsheetId: env.GOOGLE_SPREADSHEET_ID,
+      folderId: env.GOOGLE_DRIVE_FOLDER_ID,
+      sheetName: env.GOOGLE_SHEET_NAME || "GiaPha",
+      tokenFile:
+        env.GOOGLE_STORAGE_TOKEN_FILE ||
+        resolve("var/google-storage-token.json"),
+      refreshToken: env.GOOGLE_STORAGE_REFRESH_TOKEN,
+    },
     providers: {
       google: {
         clientId: env.GOOGLE_CLIENT_ID,

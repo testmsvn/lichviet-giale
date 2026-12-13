@@ -35,6 +35,12 @@ Mở http://localhost:5173. Lệnh setup tạo `.env` và khóa ngẫu nhiên, k
 - Đồng bộ nhiều thiết bị có revision; gộp thay đổi độc lập, cảnh báo xung đột, giữ thay đổi khi offline và gửi lại khi có mạng.
 - Service worker hỗ trợ tra cứu offline sau khi cache thành công. Thời tiết và OAuth cần mạng; GPS/cảm biến cần thiết bị/quyền phù hợp.
 
+## Google Sheets và Drive
+
+Backend có thể đồng bộ cây gia phả vào một Google Sheet chung và ảnh thành viên vào Google Drive. Cần tạo OAuth Client, Sheet và thư mục Drive rồi cấp quyền cho tài khoản dùng chung. Các tác vụ đang chờ được giữ trong SQLite và gửi lại sau khi kết nối.
+
+Chi tiết cấu hình và phạm vi đồng bộ trong [hướng dẫn Google storage](docs/google-storage.md).
+
 ## Build, kiểm tra, sao lưu
 
 ```sh

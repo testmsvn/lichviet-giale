@@ -26,6 +26,7 @@
       headers: { "Content-Type": "application/json" },
     });
   let statusButton,
+    lastGoogleStatus = null,
     activeConflict = null,
     retrying = false;
   const status = (text) => {
@@ -182,6 +183,17 @@
         if (writing) {
           if (JSON.stringify(fresh.pending[key]?.body) === JSON.stringify(body))
             delete fresh.pending[key];
+        }
+        if ((writing || reading) && data.googleStorage) {
+          lastGoogleStatus = data.googleStorage;
+          status(
+            data.googleStorage.pending
+              ? data.googleStorage.configured
+                ? "Đã lưu · chờ Google"
+                : "Đã lưu · chưa cấu hình Google"
+              : "Đã đồng bộ",
+          );
+        } else if (writing) {
           status("Đã đồng bộ");
         }
         persist(fresh);
@@ -270,6 +282,13 @@
           ? "Đã đăng nhập. Sổ giỗ và gia phả được lưu trên máy chủ của ứng dụng."
           : "Đăng nhập để lưu sổ giỗ và gia phả trên nhiều thiết bị.";
         dialog.append(p);
+        if (lastGoogleStatus?.pending) {
+          const detail = document.createElement("p");
+          detail.textContent = lastGoogleStatus.configured
+            ? `Google Sheets/Drive: ${lastGoogleStatus.pending} mục đang chờ. ${lastGoogleStatus.error || ""}`
+            : "Gia phả đã lưu trên máy chủ và đang chờ cấu hình Google Sheets/Drive.";
+          dialog.append(detail);
+        }
         for (const provider of ["google", "zalo"]) {
           const link = document.createElement("a");
           link.style.cssText = "display:block;padding:10px;color:#8b1e1e";
