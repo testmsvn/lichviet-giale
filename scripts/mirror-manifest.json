@@ -1,0 +1,523 @@
+{
+  "source": "https://lichvietvn.com",
+  "resources": [
+    {
+      "path": "/",
+      "bytes": 28050
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "bytes": 39252
+    },
+    {
+      "path": "/favicon.png",
+      "bytes": 14908
+    },
+    {
+      "path": "/icon-192.png",
+      "bytes": 36105
+    },
+    {
+      "path": "/icon-512.png",
+      "bytes": 232553
+    },
+    {
+      "path": "/manifest.json",
+      "bytes": 1413
+    },
+    {
+      "path": "/og-banner.png",
+      "bytes": 339614
+    },
+    {
+      "path": "/assets/core-lunar-DBWJKLtx.js",
+      "bytes": 59392
+    },
+    {
+      "path": "/assets/data-vankhan-5CX0e6NS.js",
+      "bytes": 122392
+    },
+    {
+      "path": "/assets/index-BhN6a5Lz.css",
+      "bytes": 34901
+    },
+    {
+      "path": "/assets/index-D-5qZYL7.js",
+      "bytes": 522731
+    },
+    {
+      "path": "/assets/vendor-react-BepOdtPn.js",
+      "bytes": 140152
+    },
+    {
+      "path": "/assets/AncestralAnniversaryBook-HPs-H20r.js",
+      "bytes": 355623
+    },
+    {
+      "path": "/assets/DaiSuAdvisorView-B8ziHhW6.js",
+      "bytes": 21833
+    },
+    {
+      "path": "/assets/PhongThuyVaThocungAdvisor-CECyWo-x.js",
+      "bytes": 164812
+    },
+    {
+      "path": "/assets/SystemSettingsView-BhRm0ZdU.js",
+      "bytes": 27572
+    },
+    {
+      "path": "/assets/TarotAndDailyZodiacView-Q4s7meI4.js",
+      "bytes": 24927
+    },
+    {
+      "path": "/assets/TarotFolkIcons-CRHWL0dK.js",
+      "bytes": 56957
+    },
+    {
+      "path": "/assets/TetVaGiaDinhSuiteView-Cl7RTvG_.js",
+      "bytes": 112055
+    },
+    {
+      "path": "/assets/TuViHoroscopeView-FFlg76rs.js",
+      "bytes": 30480
+    },
+    {
+      "path": "/assets/UtilityToolsView-BSZ7mDJP.js",
+      "bytes": 37195
+    },
+    {
+      "path": "/assets/VanKhanAndGiaLeView-D-2HORTy.js",
+      "bytes": 66002
+    },
+    {
+      "path": "/assets/WeatherAdvisorView-iIT6zFME.js",
+      "bytes": 17445
+    },
+    {
+      "path": "/assets/art/autumn_ben_nuoc_con_do.jpg",
+      "bytes": 167559
+    },
+    {
+      "path": "/assets/art/autumn_com_lang_vong.jpg",
+      "bytes": 168945
+    },
+    {
+      "path": "/assets/art/autumn_hanoi_pagoda.jpg",
+      "bytes": 185585
+    },
+    {
+      "path": "/assets/art/autumn_tea_bamboo.jpg",
+      "bytes": 148566
+    },
+    {
+      "path": "/assets/art/festival_cung_trang_ram_chua.jpg",
+      "bytes": 147944
+    },
+    {
+      "path": "/assets/art/festival_doan_ngo.jpg",
+      "bytes": 139186
+    },
+    {
+      "path": "/assets/art/festival_dua_thuyen_truyen_thong.jpg",
+      "bytes": 221240
+    },
+    {
+      "path": "/assets/art/festival_hung_kings.jpg",
+      "bytes": 212241
+    },
+    {
+      "path": "/assets/art/festival_vu_lan_hoa_dang.jpg",
+      "bytes": 133761
+    },
+    {
+      "path": "/assets/art/folk_chan_trau_dong_ho.jpg",
+      "bytes": 210184
+    },
+    {
+      "path": "/assets/art/folk_chim_cong_mau_don.jpg",
+      "bytes": 235998
+    },
+    {
+      "path": "/assets/art/folk_dam_cuoi_chuot.jpg",
+      "bytes": 240475
+    },
+    {
+      "path": "/assets/art/folk_dong_ho_carp.jpg",
+      "bytes": 195630
+    },
+    {
+      "path": "/assets/art/folk_em_be_vinh_hoa.jpg",
+      "bytes": 235261
+    },
+    {
+      "path": "/assets/art/folk_ga_dai_cat.jpg",
+      "bytes": 216905
+    },
+    {
+      "path": "/assets/art/folk_hai_dua_dong_ho.jpg",
+      "bytes": 244957
+    },
+    {
+      "path": "/assets/art/folk_ma_dao_thanh_cong.jpg",
+      "bytes": 119944
+    },
+    {
+      "path": "/assets/art/folk_ngu_ho_hang_trong.jpg",
+      "bytes": 219647
+    },
+    {
+      "path": "/assets/art/folk_tu_quy_bon_mua.jpg",
+      "bytes": 222692
+    },
+    {
+      "path": "/assets/art/folk_vinh_quy_bai_to.jpg",
+      "bytes": 197580
+    },
+    {
+      "path": "/assets/art/full_moon_lotus.jpg",
+      "bytes": 94287
+    },
+    {
+      "path": "/assets/art/lotus_rain_child.jpg",
+      "bytes": 180251
+    },
+    {
+      "path": "/assets/art/mid_autumn.jpg",
+      "bytes": 180403
+    },
+    {
+      "path": "/assets/art/noel_winter.jpg",
+      "bytes": 198623
+    },
+    {
+      "path": "/assets/art/spring_buffalo_flute.jpg",
+      "bytes": 168134
+    },
+    {
+      "path": "/assets/art/spring_cho_tet_que.jpg",
+      "bytes": 245663
+    },
+    {
+      "path": "/assets/art/spring_dinh_lang_hoi.jpg",
+      "bytes": 218732
+    },
+    {
+      "path": "/assets/art/spring_hoa_ban_tay_bac.jpg",
+      "bytes": 163260
+    },
+    {
+      "path": "/assets/art/spring_village_banyan.jpg",
+      "bytes": 166288
+    },
+    {
+      "path": "/assets/art/summer_golden_harvest.jpg",
+      "bytes": 200155
+    },
+    {
+      "path": "/assets/art/summer_hoa_phuong_do.jpg",
+      "bytes": 177335
+    },
+    {
+      "path": "/assets/art/summer_kite_flying.jpg",
+      "bytes": 161966
+    },
+    {
+      "path": "/assets/art/summer_sen_trang_co_tu.jpg",
+      "bytes": 164811
+    },
+    {
+      "path": "/assets/art/tet_blossom.jpg",
+      "bytes": 168083
+    },
+    {
+      "path": "/assets/art/tet_goi_banh_chung.jpg",
+      "bytes": 218975
+    },
+    {
+      "path": "/assets/art/tet_mua_lan_su_rong.jpg",
+      "bytes": 273170
+    },
+    {
+      "path": "/assets/art/tet_ong_do_thu_phap.jpg",
+      "bytes": 234913
+    },
+    {
+      "path": "/assets/art/vn_cho_noi_mien_tay.jpg",
+      "bytes": 129591
+    },
+    {
+      "path": "/assets/art/vn_chua_mot_cot.jpg",
+      "bytes": 130638
+    },
+    {
+      "path": "/assets/art/vn_co_do_hue.jpg",
+      "bytes": 112663
+    },
+    {
+      "path": "/assets/art/vn_ho_guom_thap_rua.jpg",
+      "bytes": 140654
+    },
+    {
+      "path": "/assets/art/vn_lang_gom_bat_trang.jpg",
+      "bytes": 194914
+    },
+    {
+      "path": "/assets/art/vn_lang_non_la_hue.jpg",
+      "bytes": 194279
+    },
+    {
+      "path": "/assets/art/vn_pho_co_hoi_an.jpg",
+      "bytes": 129264
+    },
+    {
+      "path": "/assets/art/vn_rung_dua_mien_tay.jpg",
+      "bytes": 203874
+    },
+    {
+      "path": "/assets/art/vn_ruong_bac_thang.jpg",
+      "bytes": 125411
+    },
+    {
+      "path": "/assets/art/vn_thac_ban_gioc.jpg",
+      "bytes": 178897
+    },
+    {
+      "path": "/assets/art/vn_trang_an_ninh_binh.jpg",
+      "bytes": 142136
+    },
+    {
+      "path": "/assets/art/vn_vinh_ha_long.jpg",
+      "bytes": 103985
+    },
+    {
+      "path": "/assets/art/winter_bep_lua_que_nha.jpg",
+      "bytes": 153741
+    },
+    {
+      "path": "/assets/art/winter_incense_village.jpg",
+      "bytes": 170440
+    },
+    {
+      "path": "/assets/art/winter_misty_mountains.jpg",
+      "bytes": 111730
+    },
+    {
+      "path": "/assets/art/winter_rung_truc_thien.jpg",
+      "bytes": 191376
+    },
+    {
+      "path": "/assets/skins/skin_royal_hue_art.jpg",
+      "bytes": 401568
+    },
+    {
+      "path": "/assets/skins/skin_traditional_art.jpg",
+      "bytes": 197580
+    },
+    {
+      "path": "/assets/skins/skin_youth_jade_art.jpg",
+      "bytes": 592804
+    },
+    {
+      "path": "/data/bachkhoa_phongtuc_3mien.json",
+      "bytes": 700166
+    },
+    {
+      "path": "/data/meovat_vn.json",
+      "bytes": 490912
+    },
+    {
+      "path": "/data/phongtuc_vn.json",
+      "bytes": 320486
+    },
+    {
+      "path": "/data/truc_sao_chitiet.json",
+      "bytes": 38235
+    },
+    {
+      "path": "/data/tuvi_trondoi.json",
+      "bytes": 1350069
+    },
+    {
+      "path": "/data/vankhan_full.json",
+      "bytes": 308765
+    },
+    {
+      "path": "/data/zodiac12.json",
+      "bytes": 49968
+    },
+    {
+      "path": "/vietqr-ung-ho-bidv.jpg",
+      "bytes": 170547
+    },
+    {
+      "path": "/assets/art/item_phat_ban_menh_vong_da.jpg",
+      "bytes": 108255
+    },
+    {
+      "path": "/assets/art/item_ty_huu_thiem_thu.jpg",
+      "bytes": 102153
+    },
+    {
+      "path": "/assets/art/plant_bach_ma.jpg",
+      "bytes": 80293
+    },
+    {
+      "path": "/assets/art/plant_day_nhen_bach_kim.jpg",
+      "bytes": 99366
+    },
+    {
+      "path": "/assets/art/plant_duoi_cong_do.jpg",
+      "bytes": 98491
+    },
+    {
+      "path": "/assets/art/plant_hanh_phuc.jpg",
+      "bytes": 107422
+    },
+    {
+      "path": "/assets/art/plant_hoa_giay_do_cam.jpg",
+      "bytes": 135753
+    },
+    {
+      "path": "/assets/art/plant_hong_mon.jpg",
+      "bytes": 89626
+    },
+    {
+      "path": "/assets/art/plant_kim_ngan.jpg",
+      "bytes": 87410
+    },
+    {
+      "path": "/assets/art/plant_kim_ngan_luong.jpg",
+      "bytes": 104692
+    },
+    {
+      "path": "/assets/art/plant_kim_tien.jpg",
+      "bytes": 108605
+    },
+    {
+      "path": "/assets/art/plant_lan_quan_tu.jpg",
+      "bytes": 114522
+    },
+    {
+      "path": "/assets/art/plant_lan_y_thuy_sinh.jpg",
+      "bytes": 92999
+    },
+    {
+      "path": "/assets/art/plant_loc_vung_bonsai.jpg",
+      "bytes": 142204
+    },
+    {
+      "path": "/assets/art/plant_luoi_ho.jpg",
+      "bytes": 110139
+    },
+    {
+      "path": "/assets/art/plant_mai_vang.jpg",
+      "bytes": 84970
+    },
+    {
+      "path": "/assets/art/plant_moc_huong.jpg",
+      "bytes": 108978
+    },
+    {
+      "path": "/assets/art/plant_ngoc_ngan.jpg",
+      "bytes": 124552
+    },
+    {
+      "path": "/assets/art/plant_ngu_gia_bi.jpg",
+      "bytes": 120037
+    },
+    {
+      "path": "/assets/art/plant_nguyet_que.jpg",
+      "bytes": 114889
+    },
+    {
+      "path": "/assets/art/plant_phu_quy.jpg",
+      "bytes": 108242
+    },
+    {
+      "path": "/assets/art/plant_sen_da_nau.jpg",
+      "bytes": 82397
+    },
+    {
+      "path": "/assets/art/plant_sung_bonsai.jpg",
+      "bytes": 108779
+    },
+    {
+      "path": "/assets/art/plant_thanh_tu_hoa_xanh.jpg",
+      "bytes": 125932
+    },
+    {
+      "path": "/assets/art/plant_thuy_truc_sen_sung.jpg",
+      "bytes": 107095
+    },
+    {
+      "path": "/assets/art/plant_trang_nguyen_do.jpg",
+      "bytes": 87364
+    },
+    {
+      "path": "/assets/art/plant_trau_ba_de_vuong_do.jpg",
+      "bytes": 99241
+    },
+    {
+      "path": "/assets/art/plant_trau_ba_thanh_xuan.jpg",
+      "bytes": 127004
+    },
+    {
+      "path": "/assets/art/plant_trau_ba_vang.jpg",
+      "bytes": 111083
+    },
+    {
+      "path": "/assets/art/plant_truong_sinh.jpg",
+      "bytes": 83801
+    },
+    {
+      "path": "/assets/art/plant_tung_bong_lai.jpg",
+      "bytes": 91497
+    },
+    {
+      "path": "/assets/art/plant_van_loc.jpg",
+      "bytes": 67836
+    },
+    {
+      "path": "/assets/art/plant_van_tue.jpg",
+      "bytes": 148501
+    },
+    {
+      "path": "/assets/art/worship_cat_vang_bat_nhang.jpg",
+      "bytes": 86719
+    },
+    {
+      "path": "/assets/art/worship_nhang_tram.jpg",
+      "bytes": 75818
+    },
+    {
+      "path": "/assets/art/worship_tia_chan_nhang.jpg",
+      "bytes": 94976
+    },
+    {
+      "path": "/assets/audio/tieng-chuong-chuan.mp3",
+      "bytes": 75909
+    },
+    {
+      "path": "/assets/audio/tieng-mo-chuan.mp3",
+      "bytes": 142380
+    },
+    {
+      "path": "/data/shopee_affiliate_links.json",
+      "bytes": 5421
+    }
+  ],
+  "failures": [
+    {
+      "path": "/assets/VietQR-BIDV-NguyenQuyThuan-8859274834.jpg",
+      "error": "Not a static resource"
+    },
+    {
+      "path": "/assets/thiep-lich-viet.png",
+      "error": "Not a static resource"
+    },
+    {
+      "path": "/assets/shopee_affiliate_links.json",
+      "error": "Not a static resource"
+    }
+  ]
+}

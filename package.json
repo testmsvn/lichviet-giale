@@ -1,0 +1,38 @@
+{
+  "name": "lichviet-giale",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node --env-file=.env server/index.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview",
+    "test": "npm run test:backend && npm run test:e2e",
+    "setup": "node scripts/setup.mjs",
+    "dev:web": "vite",
+    "dev:api": "node --env-file=.env --watch server/index.mjs",
+    "test:backend": "node --test tests/backend/*.test.mjs",
+    "test:e2e": "playwright test",
+    "backup": "node --env-file=.env scripts/backup.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "playwright test --config playwright.pages.config.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
