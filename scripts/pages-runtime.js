@@ -9,7 +9,7 @@
       : location.pathname;
   window.lvOAuthStart = (provider) => appUrl("cloud.html") + "#" + provider;
   const message =
-    "Bản GitHub Pages lưu dữ liệu trên thiết bị. Đăng nhập và đồng bộ cần bản ứng dụng có máy chủ.";
+    "Bản GitHub Pages lưu dữ liệu trên thiết bị. Hãy dùng chức năng xuất và nhập tệp để sao lưu dữ liệu.";
   window.fetch = async (input, options = {}) => {
     const url = new URL(
       typeof input === "string" ? input : input.url || input,

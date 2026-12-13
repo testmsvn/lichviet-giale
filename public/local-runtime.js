@@ -264,8 +264,8 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     statusButton = document.createElement("button");
     statusButton.type = "button";
-    statusButton.setAttribute("aria-label", "Trạng thái đồng bộ tài khoản");
-    statusButton.textContent = "Tài khoản & đồng bộ";
+    statusButton.setAttribute("aria-label", "Trạng thái lưu dữ liệu");
+    statusButton.textContent = "Lưu dữ liệu";
     statusButton.style.cssText =
       "position:fixed;bottom:2px;right:2px;z-index:45;background:#fff8e8;color:#7f1d1d;border:1px solid #cba66a;padding:4px 8px;font:11px system-ui;border-radius:7px;cursor:pointer";
     statusButton.onclick = async () => {
@@ -279,8 +279,8 @@
           "max-width:420px;border-radius:16px;padding:24px;background:#fffaf0;border:1px solid #cba66a;font:15px/1.6 system-ui";
         const p = document.createElement("p");
         p.textContent = data.authenticated
-          ? "Đã đăng nhập. Sổ giỗ và gia phả được lưu trên máy chủ của ứng dụng."
-          : "Đăng nhập để lưu sổ giỗ và gia phả trên nhiều thiết bị.";
+          ? "Sổ giỗ và gia phả được lưu trên máy chủ của ứng dụng."
+          : "Sổ giỗ và gia phả được lưu trên thiết bị này. Hãy xuất tệp sao lưu để giữ một bản dự phòng.";
         dialog.append(p);
         if (lastGoogleStatus?.pending) {
           const detail = document.createElement("p");
@@ -288,16 +288,6 @@
             ? `Google Sheets/Drive: ${lastGoogleStatus.pending} mục đang chờ. ${lastGoogleStatus.error || ""}`
             : "Gia phả đã lưu trên máy chủ và đang chờ cấu hình Google Sheets/Drive.";
           dialog.append(detail);
-        }
-        for (const provider of ["google", "zalo"]) {
-          const link = document.createElement("a");
-          link.style.cssText = "display:block;padding:10px;color:#8b1e1e";
-          link.textContent =
-            (data.providers[provider] ? "Đăng nhập " : "Chưa cấu hình ") +
-            (provider === "google" ? "Google" : "Zalo");
-          if (data.providers[provider])
-            link.href = "/api/" + provider + "-oauth/start";
-          dialog.append(link);
         }
         if (data.authenticated) {
           const logout = document.createElement("button");
