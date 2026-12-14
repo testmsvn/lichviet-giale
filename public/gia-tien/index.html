@@ -1,12 +1,88 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Phùng tộc gia phả</title><script src="./config.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>window.GIAPHA_GAS_API_URL = window.GIAPHA_GAS_API_URL || (function(){try{return localStorage.getItem("giapha.gasApiUrl")||""}catch(e){return ""}})();</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E9%A6%AE&display=swap">
-<div id="boot" role="status" aria-live="polite">Đang tải dữ liệu dòng họ…</div>
+<style>
+#boot{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#7E1611 0%,#4A0906 52%,#1A0302 100%);color:#F2D277;font-family:'Philosopher',Georgia,serif;transition:opacity .45s ease,visibility .45s;-webkit-user-select:none;user-select:none;overflow:hidden}
+#boot.out{opacity:0;visibility:hidden}
+#boot::before{content:"";position:absolute;inset:14px;border:1px solid rgba(232,196,103,.35);outline:1px solid rgba(232,196,103,.18);outline-offset:6px;pointer-events:none}
+#boot .bt-c{position:relative;display:grid;justify-items:center;gap:12px;text-align:center;padding:24px}
+#boot .bt-seal{position:relative;width:min(52vw,210px);aspect-ratio:1/1}
+#boot .bt-glow{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,90,.38),rgba(255,160,60,0) 62%);animation:btBreath 2.4s ease-in-out infinite}
+#boot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#boot .bt-ring{transform:rotate(-90deg)}
+#boot .bt-trk{fill:none;stroke:rgba(232,196,103,.16);stroke-width:3}
+#boot .bt-bar{fill:none;stroke:url(#btG);stroke-width:3.6;stroke-linecap:round;stroke-dasharray:289.03;stroke-dashoffset:289.03;filter:drop-shadow(0 0 3px rgba(255,210,120,.8))}
+#boot .bt-deco{animation:btSpin 18s linear infinite;transform-origin:50% 50%}
+#boot .bt-ch{position:absolute;inset:0;display:grid;place-items:center;font-family:'Noto Serif TC','Noto Serif CJK TC','Source Han Serif TC','Songti TC','PMingLiU','MingLiU','SimSun',serif;font-weight:900;font-size:min(24vw,98px);line-height:1;transition:transform .2s ease}
+#boot .bt-ch span{grid-area:1/1;padding-bottom:.06em}
+#boot .bt-ch .o{color:transparent;-webkit-text-stroke:1.3px rgba(242,210,119,.55);text-shadow:0 0 18px rgba(255,190,90,.15)}
+#boot .bt-ch .f{background:linear-gradient(180deg,#FFF3C4 0%,#F2D277 40%,#C8902A 75%,#8E5C12 100%);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(100% 0 0 0);filter:drop-shadow(0 0 6px rgba(255,200,100,.55))}
+#boot .bt-seal.beat .bt-ch{animation:btBeat .55s cubic-bezier(.3,1.6,.5,1)}
+#boot .bt-seal.beat .bt-glow{animation:btFlash .55s ease-out,btBreath 2.4s ease-in-out .55s infinite}
+#boot .bt-t{margin-top:10px;font-weight:700;font-size:clamp(17px,4.4vw,22px);letter-spacing:4px;text-transform:uppercase;color:#F7DC8C;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#boot .bt-s{min-height:1.3em;font-size:14px;color:#E8C9A0;opacity:.9;font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+#boot .bt-pc{font-size:12px;letter-spacing:2px;color:#C9A25A;font-variant-numeric:tabular-nums;font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+@keyframes btSpin{to{transform:rotate(360deg)}}
+@keyframes btBreath{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes btBeat{0%{transform:scale(1)}35%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes btFlash{0%{opacity:1;transform:scale(1.12)}100%{opacity:.6;transform:scale(.98)}}
+@media (prefers-reduced-motion:reduce){#boot .bt-deco,#boot .bt-glow,#boot .bt-seal.beat .bt-ch,#boot .bt-seal.beat .bt-glow{animation:none}}
+</style>
+<div id="boot" role="progressbar" aria-label="Đang tải gia phả" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="bt-c">
+    <div class="bt-seal" id="btSeal">
+      <div class="bt-glow"></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="btG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".5" stop-color="#E8C467"/><stop offset="1" stop-color="#B07A1E"/></linearGradient>
+        <radialGradient id="btD" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#A8221A"/><stop offset="1" stop-color="#5E0C08"/></radialGradient></defs>
+        <circle cx="50" cy="50" r="38" fill="url(#btD)" stroke="#C9962E" stroke-width="1.2"/>
+        <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(232,196,103,.45)" stroke-width=".5"/>
+        <g class="bt-deco"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(232,196,103,.55)" stroke-width="1" stroke-dasharray="1.5 4.2"/>
+          <path d="M50 4.6l2 3.4h-4zM50 95.4l2-3.4h-4zM4.6 50l3.4-2v4zM95.4 50l-3.4-2v4z" fill="#E8C467"/></g>
+      </svg>
+      <svg class="bt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bt-trk" cx="50" cy="50" r="46"/><circle class="bt-bar" id="btBar" cx="50" cy="50" r="46"/></svg>
+      <div class="bt-ch" aria-hidden="true"><span class="o">馮</span><span class="f" id="btFill">馮</span></div>
+    </div>
+    <div class="bt-t">Phùng Tộc Gia Phả</div>
+    <div class="bt-s" id="btMsg">Đang mở gia phả…</div>
+    <div class="bt-pc" id="btPc">0%</div>
+  </div>
+</div>
 <script>
-window.BOOT = {
- step(v, text) { const el = document.getElementById('boot'); if (el && text) el.textContent = text; },
- done() { const el = document.getElementById('boot'); if (el) el.hidden = true; },
- after(callback, delay) { setTimeout(callback, delay || 0); }
-};
+/* Màn hình tải: logo chữ 馮 tô dần theo tiến độ tải dữ liệu, mỗi nấc tiến độ "đập" một nhịp */
+(function () {
+  var el = document.getElementById("boot"); if (!el) return;
+  var bar = document.getElementById("btBar"), fill = document.getElementById("btFill"), pc = document.getElementById("btPc"),
+    msg = document.getElementById("btMsg"), seal = document.getElementById("btSeal");
+  var C = 289.03, p = 0, tgt = 0.12, cap = 0.3, lastBeat = 0, done = false, gone = false, cbs = [];
+  function beat() { seal.classList.remove("beat"); void seal.offsetWidth; seal.classList.add("beat"); }
+  function draw() {
+    bar.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+    var c = "inset(" + ((1 - p) * 100).toFixed(2) + "% 0 0 0)"; fill.style.clipPath = c; fill.style.webkitClipPath = c;
+    var n = Math.round(p * 100); pc.textContent = n + "%"; el.setAttribute("aria-valuenow", n);
+  }
+  function finish() {
+    setTimeout(function () {
+      el.classList.add("out");
+      setTimeout(function () { gone = true; if (el.parentNode) el.parentNode.removeChild(el); var l = cbs; cbs = []; l.forEach(function (f) { f(); }); }, 460);
+    }, 320);
+  }
+  function tick() {
+    if (gone) return;
+    if (!done) tgt = Math.min(cap, tgt + (cap - tgt) * 0.005);
+    p += (tgt - p) * (done ? 0.16 : 0.07);
+    if (done && p > 0.996) p = 1;
+    var b = Math.floor(p * 8); if (b > lastBeat) { lastBeat = b; beat(); }
+    draw();
+    if (done && p === 1) { finish(); return; }
+    requestAnimationFrame(tick);
+  }
+  window.BOOT = {
+    step: function (v, m, c) { if (done) return; if (v > tgt) tgt = v; cap = Math.max(cap, c || v + 0.08, tgt); if (m) msg.textContent = m; beat(); },
+    done: function (m) { if (done) return; done = true; tgt = 1; msg.textContent = m || "Sẵn sàng"; beat(); },
+    after: function (cb, d) { var run = function () { setTimeout(cb, d || 0); }; if (gone) run(); else cbs.push(run); }
+  };
+  requestAnimationFrame(tick);
+})();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -31,6 +31,8 @@ Không cần tự sửa tên sheet hoặc sắp xếp lại cột. Dùng Google 
 
 ## Bộ nhớ tạm khi chuyển tab
 
+Màn hình tải đầu tiên dùng con dấu 馮, vòng xoay và tiến độ tô chữ của bản Apps Script gốc. Màn hình mờ dần sau khi tải xong hoặc khi có lỗi kết nối; không tự báo hoàn tất theo thời gian chờ.
+
 Lần đầu vào Gia Tiên vẫn hiện màn hình tải và lấy dữ liệu từ Apps Script. Khi chuyển sang tab khác, iframe được ẩn và giữ nguyên trong bộ nhớ; quay lại dùng ngay dữ liệu, mục đang xem và vị trí cuộn đã có. Không tạo iframe mới hoặc gọi lại quá trình khởi động. Đồng bộ nền mỗi phút chỉ chạy khi Gia Tiên đang hiển thị. Tải lại trang hoặc đóng ứng dụng sẽ bắt đầu phiên mới và tải dữ liệu lại. Cơ chế này nằm ở luồng gọi backend của giao diện, không cần triển khai lại Code.gs.
 
 ## Dữ liệu cũ trên thiết bị

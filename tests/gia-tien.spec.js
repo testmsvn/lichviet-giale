@@ -46,6 +46,11 @@ test('Gia Tiên keeps its first loading screen and reuses the iframe and data on
   const content = page.frameLocator(frameSelector);
   await expect.poll(api.loads).toBe(1);
   await expect(content.locator('#boot')).toBeVisible();
+  await expect(content.locator('#boot')).toHaveAttribute('role', 'progressbar');
+  await expect(content.locator('#boot')).toHaveCSS('position', 'fixed');
+  await expect(content.locator('#btFill')).toHaveText('馮');
+  await expect(content.locator('#boot .bt-deco')).toHaveCSS('animation-name', 'btSpin');
+  await expect.poll(() => content.locator('#boot').getAttribute('aria-valuenow').then(Number)).toBeGreaterThan(0);
   const frame = await iframe.elementHandle().then(el => el.contentFrame());
   await frame.evaluate(() => { window.cacheVisitMarker = 'first-document'; });
 
