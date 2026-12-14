@@ -104,7 +104,7 @@ await rm(join(out, "local-runtime.js"), { force: true });
 const manifest = JSON.parse(await readFile(join(out, "manifest.json"), "utf8"));
 Object.assign(manifest, {
   id: base,
-  start_url: base,
+  start_url: base + "?tab=gia-tien",
   scope: base,
   prefer_related_applications: false,
 });

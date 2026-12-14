@@ -35,7 +35,7 @@
     document.body.style.overflow = 'hidden';
     box.classList.add('tree-fullscreen');
     document.body.classList.add('tree-fullscreen-active');
-    button.textContent = '✕ Thoát toàn màn hình';
+    button.textContent = 'Thoát';
     button.title = 'Thoát toàn màn hình (Esc)';
     button.setAttribute('aria-pressed', 'true');
     notifyParent(true);

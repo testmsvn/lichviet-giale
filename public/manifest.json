@@ -3,7 +3,7 @@
   "name": "Phùng tộc gia phả",
   "short_name": "Phùng tộc gia phả",
   "description": "Gia phả dòng họ Phùng, nguồn cội, thành viên, thắp hương và lịch gia đình.",
-  "start_url": "/?source=pwa",
+  "start_url": "/?tab=gia-tien",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",

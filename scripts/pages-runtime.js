@@ -4,7 +4,9 @@
   const nativeFetch = window.fetch.bind(window);
   const appUrl = (path) => base + path.replace(/^\//, "");
   window.lvPathname = () =>
-    location.pathname.startsWith(base)
+    location.pathname === base.replace(/\/$/, "")
+      ? "/"
+      : location.pathname.startsWith(base)
       ? "/" + location.pathname.slice(base.length)
       : location.pathname;
   window.lvOAuthStart = (provider) => appUrl("cloud.html") + "#" + provider;
