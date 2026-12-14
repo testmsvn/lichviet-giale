@@ -4,3 +4,20 @@
 @media(max-width:420px) { .app-brand { gap:7px!important; } .app-brand img { width:30px!important; height:30px!important; } }
 
 .phungtoc-tree-fullscreen .folk-header,.phungtoc-tree-fullscreen .bottom-folk-nav { visibility:hidden; }
+
+.ios-install-notice { display:flex; align-items:center; gap:6px; margin:6px 10px; border:1px solid #DFC18A; border-radius:10px; background:#FFF6DF; color:#7F1D1D; }
+.ios-install-notice button { font:inherit; color:inherit; border:0; background:transparent; cursor:pointer; }
+.ios-install-open { display:flex; align-items:center; gap:8px; flex:1; min-width:0; padding:8px 10px; text-align:left; font-size:12px!important; font-weight:700!important; line-height:1.4; }
+.ios-install-open small { display:block; font-size:11px; font-weight:400; color:#765334; }
+.ios-install-symbol { font-size:23px; line-height:1; }
+.ios-install-dismiss { min-width:44px; min-height:44px; font-size:23px!important; }
+.ios-install-dialog { width:min(460px,calc(100% - 28px)); max-height:calc(100dvh - 40px); padding:0; border:1px solid #C28E3A; border-radius:16px; color:#3C2418; background:#FFFDF7; box-shadow:0 20px 60px #0005; }
+.ios-install-dialog::backdrop { background:rgba(30,12,8,.6); }
+.ios-install-content { padding:20px; font-size:14px; line-height:1.65; }
+.ios-install-content h2 { margin:0 0 10px; font-size:20px; line-height:1.35; color:#7F1D1D; }
+.ios-install-content p { margin:10px 0; }
+.ios-install-content ol { padding-left:22px; }
+.ios-install-content li { padding-left:3px; margin:12px 0; }
+.ios-install-done { width:100%; min-height:44px; margin-top:8px; border:0; border-radius:9px; background:#8B1E1E; color:#FFF7DF; font:inherit; font-weight:700; cursor:pointer; }
+.ios-install-notice button:focus-visible,.ios-install-dialog button:focus-visible { outline:2px solid #B45309; outline-offset:2px; }
+.phungtoc-tree-fullscreen .ios-install-notice { display:none; }
