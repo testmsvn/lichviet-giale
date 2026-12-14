@@ -21,3 +21,22 @@
 .ios-install-done { width:100%; min-height:44px; margin-top:8px; border:0; border-radius:9px; background:#8B1E1E; color:#FFF7DF; font:inherit; font-weight:700; cursor:pointer; }
 .ios-install-notice button:focus-visible,.ios-install-dialog button:focus-visible { outline:2px solid #B45309; outline-offset:2px; }
 .phungtoc-tree-fullscreen .ios-install-notice { display:none; }
+
+.back-to-top {
+  position: fixed;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  right: max(12px, calc((100% - 520px) / 2 + 12px));
+  z-index: 49;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #fffdf7;
+  color: #7f1d1d;
+  box-shadow: 0 2px 8px #23120b30;
+  font-size: 24px;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .back-to-top { right: max(12px, calc((100% - 700px) / 2 + 12px)); }
+}

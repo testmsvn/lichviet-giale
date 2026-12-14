@@ -55,7 +55,7 @@ test('Gia Tiên keeps its first loading screen and reuses the iframe and data on
   await frame.evaluate(() => { window.cacheVisitMarker = 'first-document'; });
 
   // Leaving during the first request must not restart or duplicate that request.
-  await tab(page, 'Tờ Lịch').click();
+  await tab(page, 'Lịch').click();
   await expect(iframe).toBeHidden();
   await tab(page, 'Gia Tiên').click();
   await expect(content.locator('#boot')).toBeVisible();
@@ -70,7 +70,7 @@ test('Gia Tiên keeps its first loading screen and reuses the iframe and data on
   expect(scrollY).toBeGreaterThan(0);
 
   // Exercise both an immediate tab and a lazy-loaded tab inside Suspense.
-  for (const name of ['Tờ Lịch', 'Xem Ngày']) {
+  for (const name of ['Lịch', 'Xem Ngày']) {
     await tab(page, name).click();
     await expect(iframe).toBeHidden();
     await frame.evaluate(() => gasPoll());
@@ -93,10 +93,28 @@ test('Gia Tiên keeps its first loading screen and reuses the iframe and data on
 test('Opening the calendar does not load Apps Script before the first Gia Tiên visit', async ({ page }) => {
   const api = await mockAppsScript(page);
   await page.goto('/?tab=calendar');
-  await expect(tab(page, 'Tờ Lịch')).toHaveClass(/active/);
+  await expect(tab(page, 'Lịch')).toHaveClass(/active/);
   await expect(page.locator(frameSelector)).toHaveCount(0);
   expect(api.loads()).toBe(0);
   await tab(page, 'Gia Tiên').click();
   await expect.poll(api.loads).toBe(1);
   await expect(page.frameLocator(frameSelector).locator('#boot')).toBeHidden();
+});
+
+test('Lịch shows a return button after scrolling one screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 450 });
+  await mockAppsScript(page);
+  await page.goto('/?tab=calendar');
+  await expect(tab(page, "Lịch")).toHaveClass(/active/);
+  const back = page.getByRole('button', { name: 'Về đầu trang', exact: true });
+  await expect(back).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight + 100));
+  await expect(back).toBeVisible();
+  await back.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(back).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight + 100));
+  await expect(back).toBeVisible();
+  await tab(page, 'Gia Tiên').click();
+  await expect(back).toHaveCount(0);
 });
