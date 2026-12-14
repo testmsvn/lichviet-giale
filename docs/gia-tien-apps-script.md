@@ -2,7 +2,7 @@
 
 Nguồn giao diện: https://github.com/testmsvn/giaphagithubpage, commit `1784ad4a569ea77431df5914c47a9d1b7bdbbc1e`.
 
-Mục Gia Tiên trong Lịch Việt tải bản giao diện ở `public/gia-tien/index.html`, đã đổi màu nền, chữ, nút và bố cục cho phù hợp với Lịch Việt. Có nguồn cội, danh sách thành viên, sơ đồ cây, thư viện ảnh, tra cứu xưng hô, sổ gia phả, thắp hương, yêu cầu chỉnh sửa và quản trị bằng PIN. Giao diện được đóng trong iframe cùng nguồn để CSS và các hộp thoại không ảnh hưởng lịch/văn khấn; nút **Mở rộng** mở riêng toàn trang. Gia Tiên dùng chung banner app chính, thanh tab dạng lưới, không tự mở thư dòng họ; nút quản trị được giữ trên thanh chức năng. Nhập ảnh bằng Claude được ẩn vì không được hỗ trợ trong bản Apps Script/GitHub Pages.
+Mục Gia Tiên trong Lịch Việt tải bản giao diện ở `public/gia-tien/index.html`, đã đổi màu nền, chữ, nút và bố cục cho phù hợp với Lịch Việt. Có nguồn cội, danh sách thành viên, sơ đồ cây, thư viện ảnh, tra cứu xưng hô, sổ gia phả, thắp hương, yêu cầu chỉnh sửa và quản trị bằng PIN. Giao diện được đóng trong iframe cùng nguồn để CSS và các hộp thoại không ảnh hưởng lịch/văn khấn; nút **Mở rộng** mở riêng toàn trang. Gia Tiên dùng chung banner app chính, menu chọn mục mở từ chữ Gia Tiên, không tự mở thư dòng họ; nút quản trị được giữ trên thanh chức năng. Nhập ảnh bằng Claude được ẩn vì không được hỗ trợ trong bản Apps Script/GitHub Pages.
 
 ## Việc chủ Google Apps Script cần làm
 
