@@ -2198,7 +2198,8 @@ function applyGasData(d, first) {
   if (!first) { if (S.tab === "incense") renderIncense(); if (SH.open) shrineRefresh(); }
 }
 async function gasPoll() {
-  if (document.hidden || gasBusy) return;
+  // Hiding the parent tab does not set document.hidden inside its iframe.
+  if (document.hidden || gasBusy || (window.frameElement && !window.frameElement.getClientRects().length)) return;
   const ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
   try {
     const d = await gasCall("api_load", S.adminPin || "");

@@ -29,6 +29,10 @@ URL hiện tại được cấu hình trong `public/gia-tien/config.js`. Bản m
 
 Không cần tự sửa tên sheet hoặc sắp xếp lại cột. Dùng Google Sheet có cấu trúc của repo gia phả nguồn, đặc biệt `Thành viên Dòng họ` và `Tổng quan Dòng họ`. Các sheet phụ/cột thiếu được mã nguồn tạo khi cần. Đây không phải cấu trúc `genealogy_snapshots` của backend Node cũ.
 
+## Bộ nhớ tạm khi chuyển tab
+
+Lần đầu vào Gia Tiên vẫn hiện màn hình tải và lấy dữ liệu từ Apps Script. Khi chuyển sang tab khác, iframe được ẩn và giữ nguyên trong bộ nhớ; quay lại dùng ngay dữ liệu, mục đang xem và vị trí cuộn đã có. Không tạo iframe mới hoặc gọi lại quá trình khởi động. Đồng bộ nền mỗi phút chỉ chạy khi Gia Tiên đang hiển thị. Tải lại trang hoặc đóng ứng dụng sẽ bắt đầu phiên mới và tải dữ liệu lại. Cơ chế này nằm ở luồng gọi backend của giao diện, không cần triển khai lại Code.gs.
+
 ## Dữ liệu cũ trên thiết bị
 
 Theo yêu cầu của chủ ứng dụng, `public/brand-runtime.js` xóa các khóa dữ liệu Sổ Giỗ/Gia Phả cũ cùng metadata và hàng đợi đồng bộ cũ một lần khi mở bản mới. Nút sao lưu dữ liệu cũ đã bỏ. Không thao tác xóa dữ liệu dòng họ trong Google Sheets/Drive.
